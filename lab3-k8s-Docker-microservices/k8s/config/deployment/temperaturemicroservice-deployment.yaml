@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: temperaturemicroservice-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: temperaturemicroservice
+  template:
+    metadata:
+      labels:
+        app: temperaturemicroservice
+    spec:
+      containers:
+        - name: temperature-service
+          image: rassus/temperature-service:latest
+          ports:
+            - containerPort: 8080

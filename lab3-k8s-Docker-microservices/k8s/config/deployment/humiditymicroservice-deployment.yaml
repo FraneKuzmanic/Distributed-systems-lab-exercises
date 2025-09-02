@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: humiditymicroservice-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: humiditymicroservice
+  template:
+    metadata:
+      labels:
+        app: humiditymicroservice
+    spec:
+      containers:
+        - name: humidity-service
+          image: rassus/humidity-service:latest
+          ports:
+            - containerPort: 8080

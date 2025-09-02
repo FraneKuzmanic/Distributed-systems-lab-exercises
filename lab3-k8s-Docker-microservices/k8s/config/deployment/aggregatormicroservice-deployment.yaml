@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aggregatormicroservice-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: aggregatormicroservice
+  template:
+    metadata:
+      labels:
+        app: aggregatormicroservice
+    spec:
+      containers:
+        - name: aggregator-service
+          image: rassus/aggregator-service:latest
+          ports:
+            - containerPort: 8080

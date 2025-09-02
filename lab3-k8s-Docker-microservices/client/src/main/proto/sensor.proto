@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package sensor;
+
+
+service SensorService {
+  rpc RequestSensorData(SensorDataRequest) returns (SensorDataResponse);
+}
+message SensorDataRequest {
+  int32 sensor_id = 1;
+}
+
+message SensorDataResponse {
+  double temperature = 1;
+  double pressure = 2;
+  double humidity = 3;
+  double CO = 4;
+  double NO2 = 5;
+  double SO2 = 6;
+}
+

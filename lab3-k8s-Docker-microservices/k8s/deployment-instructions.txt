@@ -1,0 +1,18 @@
+ConfigMap
+
+kubectl apply -f temperaturemicroservice-config.yaml
+kubectl apply -f humiditymicroservice-config.yaml
+kubectl apply -f aggregatormicroservice-config.yaml
+
+Deployment
+kubectl apply -f temperaturemicroservice-deployment.yaml
+kubectl apply -f humiditymicroservice-deployment.yaml
+kubectl apply -f aggregatormicroservice-deployment.yaml
+
+Service
+kubectl apply -f temperaturemicroservice-service.yaml
+kubectl apply -f humiditymicroservice-service.yaml
+kubectl apply -f aggregatormicroservice-service.yaml
+
+Gateway
+kubectl apply -f aggregatormicroservice-ingress.yaml

@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: temperaturemicroservice-config
+spec:
+  containers:
+    - name: temperature-service
+      image: rassus/temperature-service:latest
+      command: ['sh', '-c', 'echo "The app is running!" && tail -f /dev/null']
+      volumeMounts:
+        - name: config-vol
+          mountPath: /etc/config
+data:
+  readings.csv: |
+    Temperature,Pressure,Humidity,CO,NO2,SO2,
+    32,1000,42,70,676,,
+    34,1001,35,174,478,,
+    34,998,39,526,497,,
+    26,991,59,193,277,,
+  volumes:
+    - name: config-vol
+      configMap:
+        name: log-config
+        items:
+          - key: log_level
+            path: log_level.conf
